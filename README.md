@@ -4,11 +4,11 @@
 [![Rank](https://make.fun/badge/tiny-checkers-01-run-20261201/naufyy/makefun-tiny-checkers/rank.svg)](https://make.fun/c/tiny-checkers-01-run-20261201)
 [![Reward](https://make.fun/badge/tiny-checkers-01-run-20261201/naufyy/makefun-tiny-checkers/reward.svg)](https://make.fun/c/tiny-checkers-01-run-20261201)
 
-A compact English draughts engine in a single Python file: bitboard move generation with forced-capture chains, alpha-beta search with a transposition table, quiescence on captures, and a fixed node budget per move so replays stay deterministic. This first entry is the time-safe calibration build (v23s-safe), tuned to finish a full 24-game trial well inside the 360-second thinking clock.
+A compact English draughts engine in a single Python file: bitboard move generation with forced-capture chains, alpha-beta search with a transposition table, quiescence on captures, and a fixed node budget per move so replays stay deterministic. This second entry is v34: the v29 search (root alpha-beta window, single-integer transposition-table keys, leaner move ordering) at 0.85 of its full node budget, plus a pacing governor that watches the cumulative thinking time across the whole 24-game trial and throttles the per-move budget so the trial always finishes inside the 360-second total thinking clock.
 
-## Calibration results (local practice trial 3)
+## Local results
 
-- Readable source, before packing: Elo 1249 (W4 D13 L7), 215.8 seconds of thinking over 24 games, longest move 0.77 seconds.
-- The packed `main.py` committed here, re-run on its own: Elo 1196 (W3 D15 L6), 235.1 seconds of thinking, longest move 0.62 seconds.
+- Readable source form, local trials: Elo 1341 with 336.6 seconds of total thinking, and Elo 1380 with 306.0 seconds, all 24 games completed with no timeout losses.
+- The packed `main.py` committed here, re-run on its own: Elo 1398 (W6 D10 L8), 308.4 seconds of total thinking, longest move 0.82 seconds, no timeout losses.
 
-Both runs stay inside the trial limits (360 seconds total, 10 seconds a move). Later entries in this repository series will trade some of that safety margin for search strength.
+An earlier candidate for this slot (v29s80, the same search without the governor) was dropped after its packed trial reached the 360-second cap and lost its last games on time; the governor exists specifically to prevent that failure mode.
