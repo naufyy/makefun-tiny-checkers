@@ -8,5 +8,6 @@ A compact English draughts engine in a single Python file: bitboard move generat
 
 ## Local results
 
-- The packed `main.py` committed here, re-run on its own: Elo 1468 (W6 D11 L7, spare 1825), 322.9 seconds of total thinking, longest move 0.83 seconds, no timeout losses, all 24 games completed.
+- The packed `main.py` committed here, re-run on its own: Elo 1425 (W8 D13 L3, spare 2346), 328.9 seconds of total thinking, longest move 0.84 seconds, no timeout losses, all 24 games completed.
+- An earlier packing of the same source (4094 bytes, same engine) scored Elo 1468 (W6 D11 L7) with 322.9 seconds of total thinking in its own trial; the committed packing is the kit's `makefun compress` output (4075 bytes), which unpacks to the identical source.
 - For comparison, the previous entry v34 scored an official Elo of 1370, and the v32 endgame-database candidate averaged Elo 1429 across its trials. The tablebase in v35 is fully verified: every stored position was checked against the retrograde solver with zero mismatches.
